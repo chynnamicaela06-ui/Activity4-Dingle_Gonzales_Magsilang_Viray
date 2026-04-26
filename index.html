@@ -1,0 +1,92 @@
+<!-- 
+1. Control Buttons:
+   - 'All': Displays all users regardless of category.
+   - 'Female': Filters and shows only female users.
+   - 'Male': Filters and shows only male users.
+   - 'Refresh': Reloads the user list to show the latest updates.
+   - 'Night Mode': Switches the interface to a darker theme for easier viewing at night.
+   - 'Recent Users': Shows recent users that you viewed.
+   - '1-User Roulette': Randomly selects and displays a single user for quick interaction.
+
+2. Double-click a user to view them more clearly, with expanded details or a larger profile display.
+
+3. If these files cannot be opened, you may view this system on GitHub. GitHub link: [Insert GitHub URL here]
+-->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMDOM USER GENERATOR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>RANDOM USER GENERATOR</h1>
+
+
+    <div class="controls">
+        <button onclick="fetchUsers('all')">All</button>
+        <button onclick="fetchUsers('male')">Male</button>
+        <button onclick="fetchUsers('female')">Female</button>
+        <button onclick="fetchUsers()">Refresh</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="openReplay()">Replay Users</button>
+        <button onclick="openRoulette()">🎲 Random 1</button>
+    </div>
+
+
+    <input type="text" id="search" placeholder="Search user..." onkeyup="searchUser()">
+
+    <p id="count"></p>
+
+    <p id="loading">Loading users...</p>
+
+    <div id="user-container"></div>
+
+
+    <div id="popup">
+        <div class="popup-content">
+
+            <span id="closePopup">&times;</span>
+            <img id="popup-img" src="" width="100">
+            <h3 id="popup-name"></h3>
+            <p id="popup-email"></p>
+            <p id="popup-country"></p>
+            <div id="popup-tags" class="tags"></div>
+        </div>
+    </div>
+
+
+    <div id="replay-modal">
+        <div class="popup-content">
+            <span id="closeReplay" class="close-btn">&times;</span>
+            <h3>Recently Showed</h3>
+            <div id="replay-list"></div>
+        </div>
+    </div>
+
+
+    <div id="roulette-modal">
+        <div class="roulette-card">
+            <span class="roulette-close" onclick="closeRoulette()">&times;</span>
+            <h3 class="roulette-title">User Roulette</h3>
+            <div id="roulette-display-area">
+                <div id="winner-content">
+                    <div class="initial-msg">Ready to Spin?</div>
+                </div>
+            </div>
+            <button id="spin-btn" class="roulette-btn" onclick="startSpinning()">SPIN</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
